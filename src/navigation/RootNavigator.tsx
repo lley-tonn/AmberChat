@@ -3,7 +3,14 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from '../theme';
 import { RootStackParamList } from '../types';
-import HomeScreen from '../screens/HomeScreen';
+
+// Screens
+import WelcomeScreen from '../screens/WelcomeScreen';
+import LoginScreen from '../screens/LoginScreen';
+import SignupScreen from '../screens/SignupScreen';
+import TermsScreen from '../screens/TermsScreen';
+import ChatScreen from '../screens/ChatScreen';
+import TabNavigator from './TabNavigator';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -43,6 +50,7 @@ const RootNavigator: React.FC = () => {
       }}
     >
       <Stack.Navigator
+        initialRouteName="Welcome"
         screenOptions={{
           headerStyle: {
             backgroundColor: theme.surface,
@@ -51,17 +59,60 @@ const RootNavigator: React.FC = () => {
           headerTitleStyle: {
             fontWeight: '600',
           },
+          headerShadowVisible: false,
+          animation: 'slide_from_right',
         }}
       >
+        {/* Auth Flow */}
         <Stack.Screen
-          name="Home"
-          component={HomeScreen}
+          name="Welcome"
+          component={WelcomeScreen}
           options={{
-            title: 'Amber Chat',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Signup"
+          component={SignupScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Terms"
+          component={TermsScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        {/* Main App */}
+        <Stack.Screen
+          name="MainTabs"
+          component={TabNavigator}
+          options={{
+            headerShown: false,
+            gestureEnabled: false,
+          }}
+        />
+
+        {/* Chat Screen */}
+        <Stack.Screen
+          name="Chat"
+          component={ChatScreen}
+          options={{
             headerStyle: {
-              backgroundColor: theme.primary,
+              backgroundColor: theme.surface,
             },
-            headerTintColor: theme.primaryContrast,
+            headerTintColor: theme.text,
+            headerBackTitle: 'Back',
           }}
         />
       </Stack.Navigator>

@@ -2,29 +2,23 @@
  * Common TypeScript types for Amber Chat
  */
 
-// Navigation types will be defined here when implementing navigation
+import { User } from '../utils/mockData';
+
+// Root Navigation Stack
 export type RootStackParamList = {
-  Home: undefined;
-  // Add more screens as needed
+  Welcome: undefined;
+  Login: undefined;
+  Signup: undefined;
+  Terms: undefined;
+  MainTabs: undefined;
+  Chat: {
+    chatId: string;
+    user: User;
+  };
 };
 
-// Placeholder for future types
-export interface User {
-  id: string;
-  name: string;
-  avatar?: string;
-}
-
-export interface Message {
-  id: string;
-  text: string;
-  timestamp: Date;
-  userId: string;
-}
-
-export interface Chat {
-  id: string;
-  name: string;
-  lastMessage?: Message;
-  unreadCount: number;
-}
+// Bottom Tab Navigation
+export type TabParamList = {
+  Messages: undefined;
+  Settings: undefined;
+};
